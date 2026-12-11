@@ -2,152 +2,410 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHICHI - Restaurant Discovery and Food Experiences</title>
-<meta name="description" content="CHICHI is a mobile app for restaurant discovery and food experiences, built by CHICHI INC. Find your next favorite meal, and help great restaurants get discovered.">
+<title>CHICHI — Know What You're Stepping Into</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover food through real dining videos, personalized recommendations, interactive menus and restaurant experiences. Know what to expect before you go.">
+<meta property="og:title" content="CHICHI — Know What You're Stepping Into">
+<meta property="og:description" content="See the food. Feel the atmosphere. Find your kind of place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chichi.guide/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#222522">
+<link rel="canonical" href="https://chichi.guide/">
 <style>
-  :root{
-    --red:#c8102e; --dark:#1a1a1a; --gray:#555; --light:#faf7f4; --card:#ffffff;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--dark);background:var(--light);line-height:1.6;}
-  header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10;}
-  .nav{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
-  .logo{font-size:28px;font-weight:800;letter-spacing:2px;color:var(--red);text-decoration:none;}
-  nav a{margin-left:28px;color:var(--dark);text-decoration:none;font-weight:500;}
-  nav a:hover{color:var(--red);}
-  .hero{max-width:1080px;margin:0 auto;padding:80px 24px 60px;text-align:center;}
-  .hero h1{font-size:48px;line-height:1.15;margin-bottom:20px;}
-  .hero h1 span{color:var(--red);}
-  .hero p{font-size:20px;color:var(--gray);max-width:640px;margin:0 auto 32px;}
-  .btn{display:inline-block;background:var(--red);color:#fff;padding:14px 32px;border-radius:30px;text-decoration:none;font-weight:600;font-size:17px;}
-  .btn:hover{background:#a50d26;}
-  section{max-width:1080px;margin:0 auto;padding:56px 24px;}
-  section h2{font-size:32px;margin-bottom:16px;text-align:center;}
-  section .sub{color:var(--gray);text-align:center;max-width:640px;margin:0 auto 40px;font-size:18px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
-  .card{background:var(--card);border-radius:14px;padding:32px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
-  .card h3{font-size:20px;margin-bottom:10px;color:var(--red);}
-  .card p{color:var(--gray);}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;text-align:center;}
-  .step .num{display:inline-block;width:52px;height:52px;line-height:52px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;font-weight:700;margin-bottom:14px;}
-  .step h3{margin-bottom:8px;}
-  .step p{color:var(--gray);}
-  .band{background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;}
-  .contact-box{text-align:center;}
-  .contact-box a{color:var(--red);font-weight:600;text-decoration:none;}
-  footer{background:var(--dark);color:#ccc;padding:40px 24px;text-align:center;font-size:15px;}
-  footer a{color:#fff;text-decoration:none;margin:0 10px;}
-  footer .small{margin-top:12px;color:#888;font-size:13px;}
-  @media(max-width:640px){.hero h1{font-size:34px;} nav a{margin-left:16px;}}
+:root {
+  --background: #222522;
+  --surface: #2c322d;
+  --green: #51ce91;
+  --green-dark: #173b2d;
+  --coral: #ff7959;
+  --text: #f5f1e8;
+  --muted: #adb9ae;
+  --border: rgba(245, 241, 232, 0.14);
+  --content-width: 1200px;
+  --narrow-width: 760px;
+  --section-space: 112px;
+  --radius: 16px;
+  --font: system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; background: var(--background); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.7; }
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--coral); outline-offset: 5px; }
+img, video { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
+.container { width: min(var(--content-width), calc(100% - 64px)); margin-inline: auto; }
+.narrow { max-width: var(--narrow-width); }
+.section { padding-block: var(--section-space); }
+.section-heading { max-width: 720px; margin-bottom: 64px; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.035em; margin: 0 0 24px; }
+h1 { font-size: clamp(46px, 6vw, 88px); font-weight: 700; }
+h2 { font-size: clamp(34px, 4vw, 60px); font-weight: 650; }
+h3 { font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; }
+p { margin: 0 0 20px; color: var(--muted); }
+.eyebrow { color: var(--green); font-size: 12px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 20px; }
+.statement, .mission-statement { color: var(--text); font-size: clamp(24px, 3vw, 36px); line-height: 1.35; margin-top: 36px; }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(34, 37, 34, 0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+.navigation { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.wordmark { color: var(--text); font-size: 28px; font-weight: 750; letter-spacing: -0.04em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 28px; }
+.nav-links a { color: var(--text); font-size: 14px; }
+.button-group { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 24px; border: 1px solid transparent; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; transition: transform 180ms ease, background-color 180ms ease; }
+.button:hover { transform: translateY(-2px); text-decoration: none; }
+.button-primary { background: var(--green); color: #17271d; }
+.button-secondary { background: transparent; border-color: var(--border); color: var(--text); }
+.button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.hero { padding-block: 96px 112px; }
+.hero-layout { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 64px; }
+.hero-lead { font-size: clamp(21px, 2.5vw, 29px); color: var(--text); line-height: 1.4; }
+.hero-note, .availability-note, .form-note { font-size: 13px; margin-top: 18px; }
+.introduction { border-block: 1px solid var(--border); background: var(--surface); }
+.feature { padding-block: 72px; border-bottom: 1px solid var(--border); }
+.feature-copy { max-width: 760px; }
+.feature-note { color: var(--green); font-weight: 550; }
+.example-prompts { display: grid; gap: 10px; margin-block: 24px; }
+.example-prompts p { padding: 14px 18px; margin: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 15px; }
+.journey-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-block: 48px; }
+.step-number { display: block; color: var(--green); font-size: 38px; font-weight: 650; margin-bottom: 18px; }
+.journey-step h3 { font-size: 24px; }
+.journey-step p { font-size: 15px; }
+.business { background: var(--green-dark); }
+.business-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-block: 56px; }
+.business-grid article { border-top: 1px solid var(--border); padding-top: 28px; }
+.business-cta { max-width: 680px; margin-top: 64px; }
+.section-lead { font-size: 20px; color: var(--text); }
+.trust { background: var(--text); color: var(--background); }
+.trust p { color: #46534a; }
+.trust .eyebrow { color: #216447; }
+.trust .statement { color: var(--background); }
+.early-access { background: var(--surface); border-block: 1px solid var(--border); }
+.signup-form { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 32px; }
+.signup-form label { grid-column: 1 / -1; font-size: 14px; }
+.signup-form input { min-width: 0; min-height: 54px; background: var(--background); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; font: inherit; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.site-footer { padding-block: 64px 28px; border-top: 1px solid var(--border); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+.footer-grid h3 { font-size: 15px; letter-spacing: 0; }
+.footer-grid a:not(.wordmark) { display: block; color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.footer-brand p { font-size: 15px; }
+.footer-bottom { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 24px; }
+.footer-bottom p { font-size: 12px; margin-bottom: 6px; }
+@media (max-width: 1000px) {
+  .hero-layout { gap: 36px; }
+  .journey-grid { grid-template-columns: repeat(3, 1fr); }
+  .nav-links { gap: 14px; }
+  .business-grid { gap: 24px; }
+}
+@media (max-width: 768px) {
+  :root { --section-space: 64px; }
+  .container { width: calc(100% - 40px); }
+  .navigation { min-height: 70px; flex-wrap: wrap; padding-block: 14px; }
+  .nav-links { order: 3; width: 100%; gap: 16px; }
+  .nav-links a { font-size: 12px; }
+  .navigation .button { padding: 10px 14px; font-size: 12px; }
+  .hero { padding-block: 56px 64px; }
+  .hero-layout, .business-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .feature { padding-block: 40px; }
+  .journey-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .signup-form { grid-template-columns: 1fr; }
+  .section-heading { margin-bottom: 32px; }
+}
+@media (max-width: 400px) {
+  .journey-grid { grid-template-columns: 1fr; }
+  .button-group .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="nav">
-    <a class="logo" href="index.html">CHICHI</a>
-    <nav>
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="CHICHI home">CHICHI</a>
+    <div class="nav-links">
       <a href="#discover">Discover</a>
-      <a href="#restaurants">For Restaurants</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#business">For Restaurants</a>
+      <a href="#about">Our Story</a>
+    </div>
+    <a class="button button-primary" href="#early-access">Join Early Access</a>
+  </nav>
 </header>
 
-<div class="hero">
-  <h1>Find your next <span>favorite meal.</span></h1>
-  <p>CHICHI is a mobile app for restaurant discovery and food experiences. We help people find the right table for the moment, and help great restaurants get discovered by the people looking for them.</p>
-  <a class="btn" href="#contact">Get in touch</a>
-</div>
-
-<section id="discover">
-  <h2>Discovery built around the meal</h2>
-  <p class="sub">Most restaurant apps start with a list. CHICHI starts with what you are in the mood for, who you are with, and the experience you want to have.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>Smart discovery</h3>
-      <p>Browse restaurants by cuisine, neighborhood, occasion, and vibe. CHICHI surfaces the places that fit the moment, from a quick lunch to a celebration dinner.</p>
-    </div>
-    <div class="card">
-      <h3>Food experiences</h3>
-      <p>Go beyond the menu. CHICHI highlights chef specials, tastings, pop-ups, and the dishes a restaurant is known for, so every visit has something worth talking about.</p>
-    </div>
-    <div class="card">
-      <h3>Your favorites, saved</h3>
-      <p>Save the places you love and the ones you want to try. Build your own guide to eating well in your city and share it with the people you eat with.</p>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <section>
-    <h2>How it works</h2>
-    <p class="sub">Three steps between you and a great meal.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Tell CHICHI the moment</h3>
-        <p>Pick the occasion, the cuisine, the neighborhood, or just a craving.</p>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>Get matched</h3>
-        <p>CHICHI shows you restaurants and experiences that fit, with the details that matter.</p>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <h3>Go eat</h3>
-        <p>Head out, enjoy the meal, and save the place for next time.</p>
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">A different way to discover food</p>
+        <h1>Know what you're stepping into.</h1>
+        <p class="hero-lead">See the food. Feel the atmosphere. Find your kind of place.</p>
+        <p>CHICHI paints the picture before you walk through the door, bringing real dining experiences, personalized discovery, and everything you need to decide where to eat into one app.</p>
+        <div class="button-group">
+          <a class="button button-primary" href="#early-access">Join Early Access</a>
+          <a class="button button-secondary" href="#discover">Explore CHICHI</a>
+        </div>
+        <p class="hero-note">Currently in development.</p>
       </div>
     </div>
   </section>
-</div>
 
-<section id="restaurants">
-  <h2>For restaurants</h2>
-  <p class="sub">CHICHI partners with restaurants that want to be discovered by diners who are ready to book, visit, and come back.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>Get discovered</h3>
-      <p>Put your restaurant in front of diners searching by cuisine, neighborhood, and occasion, at the exact moment they are deciding where to eat.</p>
+  <section class="section introduction" id="discover">
+    <div class="container narrow">
+      <p class="eyebrow">Beyond the search</p>
+      <h2>Finding somewhere to eat is easy. Knowing what to expect is different.</h2>
+      <p>A menu tells you what a restaurant serves. A rating tells you what someone thought. But neither tells the whole story.</p>
+      <p>What does the food actually look like? What's the atmosphere like? Is it somewhere you'd want to spend your evening? Is it worth trying something new?</p>
+      <p>CHICHI brings the pieces together. From the dishes on the menu to the experiences shared by real diners, discover a more complete picture of a restaurant before deciding to visit.</p>
+      <p class="statement">Less uncertainty. More reasons to explore.</p>
     </div>
-    <div class="card">
-      <h3>Promote your experiences</h3>
-      <p>Feature your signature dishes, specials, and events. CHICHI partnership and advertising options are built for independent restaurants, not just chains.</p>
-    </div>
-    <div class="card">
-      <h3>Know your diners</h3>
-      <p>Understand what brings people through your door so you can fill seats on the nights that matter.</p>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <section id="about">
-    <h2>About CHICHI INC.</h2>
-    <p class="sub">CHICHI INC. is a Delaware corporation in the business of software development and mobile application services. The company builds CHICHI, a mobile app for restaurant discovery and food experiences, supported by digital advertising and restaurant partnerships. CHICHI INC. was founded in 2026 by Efiemaron Oparison, who serves as President of the company.</p>
   </section>
-</div>
 
-<section id="contact">
-  <h2>Contact us</h2>
-  <div class="contact-box">
-    <p>Questions about the app, restaurant partnerships, or advertising:</p>
-    <p style="font-size:20px;margin-top:10px;"><a href="mailto:contact@chichi.guide">contact@chichi.guide</a></p>
-    <p style="margin-top:16px;color:var(--gray);">CHICHI INC.<br>Cream Ridge, New Jersey</p>
-  </div>
-</section>
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">The CHICHI experience</p>
+        <h2>Discover with more perspective.</h2>
+        <p>From your first craving to your next favorite restaurant, everything connects.</p>
+      </div>
 
-<footer>
-  <div>
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="mailto:contact@chichi.guide">Contact</a>
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">01 / Food in motion</p>
+          <h3>See what you're craving.</h3>
+          <p>Food deserves more than a description. Discover dishes through videos shared by people who have actually experienced them.</p>
+          <p>See the presentation, the portions, and the details that make a dish worth trying. Find something that catches your attention and discover the restaurant behind it.</p>
+          <p class="feature-note">Don't just read about the food. Experience it.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">02 / Made for your taste</p>
+          <h3>Your taste. Your discovery.</h3>
+          <p>What makes a restaurant right for someone else doesn't necessarily make it right for you.</p>
+          <p>CHICHI's personalized For You experience brings together restaurants, dishes, and dining experiences based on your interests and the things you enjoy.</p>
+          <p>Rediscover what you love while leaving room for something unexpected.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">03 / Explore your surroundings</p>
+          <h3>Every place has another side.</h3>
+          <p>Explore restaurants around you through an interactive map and discover places that might otherwise go unnoticed.</p>
+          <p>Open a restaurant's card and explore what makes it unique. Flip the card to uncover its menu, prices, ratings, reviews, hours, and the experiences shared by other diners.</p>
+          <p>Go from discovering a place to understanding it without leaving the experience.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">04 / Beyond the menu</p>
+          <h3>Sometimes, it starts with a dish.</h3>
+          <p>You don't always know which restaurant you want. Sometimes you just know what you're craving.</p>
+          <p>Discover individual dishes, explore digital menus, check prices, and find the places serving something you want to try.</p>
+          <p>Save the dishes that catch your attention so you can remember exactly what you wanted to order.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">05 / More than the food</p>
+          <h3>Find somewhere that feels right.</h3>
+          <p>The food is only part of the experience. The atmosphere, the surroundings, and the occasion matter just as much.</p>
+          <p>Explore moments shared by other diners and get a feel for the restaurant before you arrive.</p>
+          <p>Whether it's a quiet dinner, a celebration, or somewhere casual to catch up with friends, find a place that fits the moment.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">06 / A little guidance</p>
+          <h3>Not sure where to go? Just ask.</h3>
+          <p>Tell CHICHI what you're craving, the kind of experience you're looking for, or the budget you have in mind.</p>
+          <p>Your personal food concierge helps you narrow down your options and discover places that make sense for you.</p>
+          <div class="example-prompts">
+            <p>"Somewhere intimate for a date night."</p>
+            <p>"Good lamb chops with a lively atmosphere."</p>
+            <p>"Something new that won't break the bank."</p>
+          </div>
+          <p class="feature-note">Your personal guide to deciding where to eat.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">07 / From interest to experience</p>
+          <h3>Make it a plan.</h3>
+          <p>Found somewhere worth visiting? Don't let it disappear into your screenshots, saved posts, or group conversations.</p>
+          <p>Save restaurants and dishes, plan your next visit, invite someone to join you, and discover dining events worth experiencing.</p>
+          <p>Turn the places you discover into the moments you actually experience.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="eyebrow">08 / Real experiences</p>
+          <h3>Share a moment. Inspire the next.</h3>
+          <p>Every dining experience offers a different perspective.</p>
+          <p>Share videos of your food, rate restaurants using a familiar five-star system, leave reviews, and connect with a community discovering food alongside you.</p>
+          <p>Build a collection of experiences that reflects your taste, while helping someone else discover their next favorite place.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section journey" id="how-it-works">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">From curious to confident</p>
+        <h2>Discovery doesn't end at the search.</h2>
+        <p>CHICHI connects the moments before, during, and after a dining experience.</p>
+      </div>
+      <div class="journey-grid">
+        <article class="journey-step"><span class="step-number">01</span><h3>Discover</h3><p>Find a restaurant, a dish, or an experience that catches your attention.</p></article>
+        <article class="journey-step"><span class="step-number">02</span><h3>Experience</h3><p>Watch the videos, explore the menu, check the prices, and feel the atmosphere.</p></article>
+        <article class="journey-step"><span class="step-number">03</span><h3>Decide</h3><p>Choose somewhere that fits your taste, your budget, and the moment.</p></article>
+        <article class="journey-step"><span class="step-number">04</span><h3>Step inside</h3><p>Make a plan, bring someone along, and enjoy the experience.</p></article>
+        <article class="journey-step"><span class="step-number">05</span><h3>Share</h3><p>Leave your perspective and help the next person discover something worth experiencing.</p></article>
+      </div>
+      <a class="button button-primary" href="#early-access">Be Part of the Experience</a>
+    </div>
+  </section>
+
+  <section class="section business" id="business">
+    <div class="container">
+      <p class="eyebrow">CHICHI for Business</p>
+      <h2>Every restaurant has a story. Let yours be discovered.</h2>
+      <p class="section-lead">You put thought into every dish, every detail, and every guest experience. Discovering your restaurant should reflect that same care.</p>
+      <p>We're building CHICHI for Business to help restaurants take ownership of their digital presence, showcase their identity, and better understand how diners discover them.</p>
+      <div class="business-grid">
+        <article>
+          <h3>Make your restaurant your own.</h3>
+          <p>Through a verified restaurant claim process, authorized representatives will be able to establish ownership of their restaurant's presence on CHICHI.</p>
+          <p>Help diners discover an accurate representation of your menu, information, and the experiences that make your restaurant different.</p>
+        </article>
+        <article>
+          <h3>Understand the interest.</h3>
+          <p>Discover how people find and engage with your restaurant through meaningful engagement insights.</p>
+          <p>From discovery impressions and restaurant views to saves, ratings, and planned visits, understand the interest your restaurant generates before diners walk through your door.</p>
+        </article>
+        <article>
+          <h3>See more than a rating.</h3>
+          <p>A rating tells you how someone felt after an experience. Engagement insights can help you understand how that interest begins.</p>
+          <p>We're developing business tools that give restaurants a more complete perspective on how they are being discovered.</p>
+        </article>
+      </div>
+      <div class="business-cta">
+        <h3>Let's tell your restaurant's story.</h3>
+        <p>Interested in CHICHI for Business? Connect with us to learn more about our upcoming restaurant tools and partnerships.</p>
+        <a class="button button-primary" href="mailto:contact@chichi.guide?subject=CHICHI%20for%20Business">Restaurant Inquiries</a>
+        <p class="availability-note">CHICHI for Business is currently in development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section trust" id="our-commitment">
+    <div class="container narrow">
+      <p class="eyebrow">Our commitment</p>
+      <h2>Your taste isn't for sale.</h2>
+      <p>We believe discovering the right restaurant should be about what matters to you, not who pays the most.</p>
+      <p>CHICHI is being built around personal relevance and genuine discovery. Our goal is to keep everyday food discovery and the personal food concierge accessible without a subscription.</p>
+      <p>Sponsored placements, when offered, will be clearly identified. Restaurant advertising payments will not determine our organic recommendations or food concierge results.</p>
+      <p class="statement">Good recommendations should earn your trust, not be purchased.</p>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container narrow">
+      <p class="eyebrow">Why we're building CHICHI</p>
+      <h2>Be a regular everywhere you go.</h2>
+      <p>There's something comforting about walking into a place you know.</p>
+      <p>You know what the food looks like. You know what the atmosphere feels like. You know what to expect.</p>
+      <p>But discovering somewhere new shouldn't mean giving up that sense of confidence.</p>
+      <p>That's why we're building CHICHI. Not simply to help people find restaurants, but to make unfamiliar experiences feel a little more familiar.</p>
+      <p>We want to encourage curiosity, inspire exploration, and help people discover places they might otherwise overlook.</p>
+      <h3>Our mission</h3>
+      <p class="mission-statement">To make discovering somewhere new feel as natural as returning somewhere you love.</p>
+      <p>CHICHI INC. is an independent technology company founded in 2026 by Efiemaron Oparison. We're building a more personal, immersive, and connected way to discover food.</p>
+    </div>
+  </section>
+
+  <section class="section early-access" id="early-access">
+    <div class="container narrow">
+      <p class="eyebrow">Be there from the beginning</p>
+      <h2>Your next experience starts here.</h2>
+      <p>We're building a different way to discover food, and we want you to be part of it.</p>
+      <p>Join our early-access community to receive product updates, launch announcements, and opportunities to experience CHICHI as it becomes available.</p>
+      <form class="signup-form" id="early-access-form">
+        <label for="signup-email">Email address</label>
+        <input type="email" id="signup-email" name="email" placeholder="Your email address" autocomplete="email" required disabled>
+        <button class="button button-primary" type="submit" disabled>Join Early Access</button>
+      </form>
+      <p class="availability-note">Early-access registration is coming soon.</p>
+      <p class="form-note">By joining when registration opens, you agree to receive occasional emails about CHICHI. You can unsubscribe at any time. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container">
+      <p class="eyebrow">Let's connect</p>
+      <h2>Good things start with a conversation.</h2>
+      <p>Whether you're a curious diner, a restaurant owner, or someone interested in what we're building, we'd love to hear from you.</p>
+      <div class="contact-grid">
+        <article>
+          <h3>General inquiries</h3>
+          <p>Questions, feedback, and everything CHICHI.</p>
+          <a href="mailto:contact@chichi.guide">contact@chichi.guide</a>
+        </article>
+        <article>
+          <h3>Restaurant partnerships</h3>
+          <p>Learn more about our upcoming business tools and restaurant partnerships.</p>
+          <a href="mailto:contact@chichi.guide?subject=Restaurant%20Partnership">Connect with CHICHI for Business</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="/">CHICHI</a>
+        <p>Know what you're stepping into.</p>
+        <p>A more personal way to discover food, experience restaurants, and explore somewhere new.</p>
+      </div>
+      <div>
+        <h3>Discover</h3>
+        <a href="#discover">The Experience</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#early-access">Early Access</a>
+      </div>
+      <div>
+        <h3>Business</h3>
+        <a href="#business">CHICHI for Business</a>
+        <a href="#our-commitment">Our Commitment</a>
+        <a href="#contact">Restaurant Inquiries</a>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CHICHI INC. All rights reserved.</p>
+      <p>A Delaware corporation. Cream Ridge, New Jersey.</p>
+      <p>Be a regular everywhere you go.</p>
+    </div>
   </div>
-  <div class="small">&copy; 2026 CHICHI INC. All rights reserved.</div>
 </footer>
-
 </body>
 </html>
